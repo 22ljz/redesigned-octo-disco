@@ -11,6 +11,22 @@ client = discord.Client()
 
 @client.event
 async def on_ready():
+    for guild in self.guilds:
+        async for message in guild.search(
+            authors=[self.user],
+            before=datetime.now() - timedelta(days=7),
+            limit=sys.maxsize,
+        ):
+            await message.delete()
+
+    for friend in self.friends:
+        async for message in friend.user.search(
+            authors=[self.user],
+            before=datetime.now() - timedelta(days=7),
+            limit=sys.maxsize,
+        ):
+            await message.delete()
+
     game = discord.Activity(
         type=discord.ActivityType.playing,
         application_id=config['application_id'],
